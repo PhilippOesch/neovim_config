@@ -7,8 +7,6 @@ local disable_mapping = {
 	},
 }
 
-local active_typescript_lsp = "vtsls"
-
 ---comment
 ---@param client_name string
 ---@return boolean
@@ -32,16 +30,6 @@ local customHandlers = {
 		-- end,
 	},
 }
-
-M.manage_ts_ls_angular_compatibility = function(event, client)
-	local is_ts_ls_active = M.is_client_active(active_typescript_lsp)
-	if client and is_ts_ls_active and client.name == "angularls" then
-		local ts_ls = M.get_client_by_name(active_typescript_lsp)
-		ts_ls.server_capabilities.referencesProvider = false
-	elseif client and M.is_client_active("angularls") and client.name == active_typescript_lsp then
-		client.server_capabilities.referencesProvider = false
-	end
-end
 
 -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
 ---@param client vim.lsp.Client
@@ -124,8 +112,6 @@ M.on_attach = function(event)
 			end,
 		},
 	})
-
-	M.manage_ts_ls_angular_compatibility(event, client)
 
 	if
 		client and M.client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf)
