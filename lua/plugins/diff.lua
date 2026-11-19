@@ -7,6 +7,10 @@ return {
 		require("codediff").setup({
 			diff = {
 				ignore_trim_whitespace = true,
+				layout = "inline",
+			},
+			explorer = {
+				view_mode = "tree",
 			},
 		})
 	end,

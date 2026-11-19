@@ -12,18 +12,26 @@ return {
 			sidebar_width = 60,
 		})
 
-		vim.keymap.set(
-			"n",
-			"<leader>tef",
-			require("testreport").run_file,
-			{ noremap = true, silent = true, desc = "Run tests for current file" }
-		)
-		vim.keymap.set(
-			"n",
-			"<leader>tet",
-			require("testreport").toggle_sidebar,
-			{ noremap = true, silent = true, desc = "Toggle test results sidebar" }
-		)
+		local function in_codediff()
+			return require("codediff.ui.lifecycle").get_session(vim.api.nvim_get_current_tabpage()) ~= nil
+		end
+
+		vim.keymap.set("n", "<leader>tef", function()
+			if in_codediff() then
+				vim.schedule(function()
+					require("testreport").run_file()
+				end)
+				return "<Ignore>"
+			end
+		end, { noremap = true, silent = true, desc = "Run tests for current file" })
+		vim.keymap.set("n", "<leader>tet", function()
+			if in_codediff() then
+				vim.schedule(function()
+					require("testreport").toggle_sidebar()
+				end)
+				return "<Ignore>"
+			end
+		end, { noremap = true, silent = true, desc = "Toggle test results sidebar" })
 
 		vim.api.nvim_create_user_command("TestReportRun", function(opts)
 			if opts.args and opts.args ~= "" then
