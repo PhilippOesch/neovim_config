@@ -3,7 +3,7 @@ local M = {}
 local disable_mapping = {
 	marksman = {
 		"$HOME/Documents/ObsidianVault/",
-		"/home/oeschger/obsidian/",
+		"/mnt/c/dev/obsidian/",
 	},
 }
 
