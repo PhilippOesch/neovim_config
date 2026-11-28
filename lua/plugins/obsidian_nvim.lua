@@ -9,21 +9,27 @@ local obsidian_opts = {
 		},
 	},
 	completion = {
-		min_chars = 1,
+		min_chars = 3,
 	},
 	ui = {
 		enable = true,
 	},
 	footer = {
-		enabled = false,
+		enabled = true,
+		format = "{{backlinks}} backlinks  {{properties}} properties",
 	},
 	legacy_commands = false,
+	notes_subdir = "01 - 📚 zettelkasten",
+	templates = {
+		enabled = true,
+		folder = "04 - 📄 templates",
+	},
 	-- see below for full list of options 👇
 	attachments = {
 		-- The default folder to place images in via `:ObsidianPasteImg`.
 		-- If this is a relative path it will be interpreted as relative to the vault root.
 		-- You can always override this per image by passing a full path to the command instead of just a filename.
-		folder = "files/imgs", -- This is the default
+		folder = "03 - 📁 attachments", -- This is the default
 		-- A function that determines the text to insert in the note when pasting an image.
 		-- It takes two arguments, the `obsidian.Client` and an `obsidian.Path` to the image file.
 		-- This is the default implementation.
