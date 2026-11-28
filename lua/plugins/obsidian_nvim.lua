@@ -24,6 +24,10 @@ local obsidian_opts = {
 		enabled = true,
 		folder = "04 - 📄 templates",
 	},
+	cache = {
+		enabled = true,
+		backend = "json",
+	},
 	-- see below for full list of options 👇
 	attachments = {
 		-- The default folder to place images in via `:ObsidianPasteImg`.
@@ -46,7 +50,10 @@ local obsidian_opts = {
 ---@type Config.Plugin
 return {
 	deps = {
-		"https://github.com/obsidian-nvim/obsidian.nvim",
+		{
+			src = "https://github.com/obsidian-nvim/obsidian.nvim",
+			version = "v3.16.10",
+		},
 	},
 	init = function()
 		require("obsidian").setup(obsidian_opts)
