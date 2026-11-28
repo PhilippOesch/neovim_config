@@ -26,7 +26,6 @@ local obsidian_opts = {
 	},
 	cache = {
 		enabled = true,
-		backend = "json",
 	},
 	-- see below for full list of options 👇
 	attachments = {

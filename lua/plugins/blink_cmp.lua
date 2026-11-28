@@ -33,6 +33,7 @@ local opts = {
 	sources = {
 		default = { "lsp", "path", "snippets", "buffer" },
 		per_filetype = {
+			markdown = { inherit_defaults = true },
 			sql = { "dadbod" },
 			-- optionally inherit from the `default` sources
 			lua = { inherit_defaults = true, "lazydev" },
