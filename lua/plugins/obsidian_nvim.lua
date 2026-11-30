@@ -26,6 +26,7 @@ local obsidian_opts = {
 	},
 	cache = {
 		enabled = true,
+		backend = vim.env.OBSIDIAN_CACHE_BACKEND or "sharded",
 	},
 	-- see below for full list of options 👇
 	attachments = {
@@ -55,6 +56,15 @@ return {
 		},
 	},
 	init = function()
+		-- custom sharded cache backend (see lua/obsidian_cache.lua); must be
+		-- registered before setup, and only when obsidian actually provides the
+		-- cache module (guards against upstream API drift on version bumps)
+		local ok = pcall(function()
+			require("obsidian.cache").register("sharded", require("obsidian_cache"))
+		end)
+		if not ok then
+			vim.notify("obsidian_cache: could not register sharded backend", vim.log.levels.WARN)
+		end
 		require("obsidian").setup(obsidian_opts)
 	end,
 }
