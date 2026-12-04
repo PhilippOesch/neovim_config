@@ -50,6 +50,7 @@ local plugins = require("utils.plugin_manager").new({
 	require("plugins.testreport"),
 	require("plugins.liveserver"),
 	require("plugins.otter"),
+	require("plugins.ado"),
 })
 
 require("config.general")
