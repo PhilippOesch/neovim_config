@@ -25,8 +25,8 @@ local obsidian_opts = {
 		folder = "04 - 📄 templates",
 	},
 	cache = {
-		enabled = true,
-		backend = vim.env.OBSIDIAN_CACHE_BACKEND or "sharded",
+		enabled = false,
+		-- backend = "sharded",
 	},
 	-- see below for full list of options 👇
 	attachments = {
