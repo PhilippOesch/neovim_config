@@ -20,7 +20,7 @@ return {
 	},
 	init = function()
 		local ensureInstalled = {
-			'markdown',
+			"markdown",
 			"c",
 			"toml",
 			"cpp",
@@ -48,7 +48,8 @@ return {
 			"angular",
 			"go",
 			"sql",
-			"powershell"
+			"powershell",
+			"roc",
 		}
 
 		if vim.fn.executable("tree-sitter") == 1 then
