@@ -12,6 +12,10 @@
       "rev": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
       "src": "https://github.com/L3MON4D3/LuaSnip"
     },
+    "ado.nvim": {
+      "rev": "3190dab7a40f745ecf5e3d91f8d2849dad07326f",
+      "src": "git@github.com:PhilippOesch/ado.nvim.git"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
