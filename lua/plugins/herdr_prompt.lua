@@ -47,12 +47,16 @@ local function herdr(args, on_done)
 	end
 end
 
-local function prompt(agent, text)
-	herdr({ "agent", "prompt", agent.pane_id, text }, function(result)
+--- Bracketed paste keeps newlines from submitting; no Enter is sent.
+local function insert(agent, text)
+	if agent.agent_status == "blocked" then
+		return notify_error(M.label(agent) .. " is blocked")
+	end
+	herdr({ "pane", "send-text", agent.pane_id, "\27[200~" .. text .. "\27[201~" }, function(result)
 		if result.code ~= 0 then
-			return notify_error("prompt to " .. M.label(agent) .. " failed: " .. herdr_message(result))
+			return notify_error("insert into " .. M.label(agent) .. " failed: " .. herdr_message(result))
 		end
-		vim.notify("herdr_prompt: sent to " .. M.label(agent), vim.log.levels.INFO)
+		vim.notify("herdr_prompt: inserted into " .. M.label(agent), vim.log.levels.INFO)
 	end)
 end
 
@@ -75,11 +79,11 @@ function M.send()
 		end
 		local target, choices = M.pick(agents, cwd)
 		if target then
-			return prompt(target, text)
+			return insert(target, text)
 		end
 		vim.ui.select(choices, { prompt = "Send buffer to Claude agent", format_item = M.label }, function(choice)
 			if choice then
-				prompt(choice, text)
+				insert(choice, text)
 			end
 		end)
 	end)
