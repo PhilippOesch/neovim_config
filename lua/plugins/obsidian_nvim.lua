@@ -23,6 +23,7 @@ local obsidian_opts = {
 	templates = {
 		enabled = true,
 		folder = "04 - 📄 templates",
+		notes_subdir = "01 - 📚 zettelkasten",
 	},
 	cache = {
 		enabled = false,
