@@ -2,6 +2,9 @@
 ---@type Config.Plugin
 return {
 	deps = {
-		"git@github.com:PhilippOesch/ado.nvim.git",
+		"git@ssh.dev.azure.com:v3/babtec/Gamble/babo.nvim",
 	},
+	init = function()
+		-- vim.opt.rtp:prepend(vim.fn.expand("~/dev/ado.nvim"))
+	end,
 }
