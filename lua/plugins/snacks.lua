@@ -75,11 +75,15 @@ local opts = {
 				keys = {
 					["<C-j>"] = { "history_forward", mode = { "i", "n" } },
 					["<C-k>"] = { "history_back", mode = { "i", "n" } },
+					["<c-h>"] = { "toggle_hidden", mode = { "i", "n" } },
+					["<c-i>"] = { "toggle_ignored", mode = { "i", "n" } },
 				},
 			},
 			list = {
-				["<c-h>"] = "toggle_hidden",
-				["<c-i>"] = "toggle_ignored",
+				keys = {
+					["<c-h>"] = "toggle_hidden",
+					["<c-i>"] = "toggle_ignored",
+				},
 			},
 		},
 	},
