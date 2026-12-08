@@ -61,7 +61,20 @@ local function getBufFileType()
 	return vim.bo[bufnr].filetype
 end
 
+-- In codediff buffers: copy the real file path with the given fnamemodify modifier. Returns true if it copied.
+local function copyCodediffPath(modifier)
+	local path = require("utils.codediff_path").get()
+	if not path then
+		return false
+	end
+	vim.fn.setreg("+", vim.fn.fnamemodify(path, modifier))
+	return true
+end
+
 local function insertFullPath()
+	if copyCodediffPath(":p") then
+		return
+	end
 	local filepath = nil
 	if getBufFileType() == "oil" then
 		local file = oil.get_current_dir()
@@ -73,6 +86,9 @@ local function insertFullPath()
 end
 
 local function insertCwdPath()
+	if copyCodediffPath(":p:.") then
+		return
+	end
 	local filepath = nil
 	if getBufFileType() == "oil" then
 		local file = oil.get_current_dir()
@@ -84,6 +100,9 @@ local function insertCwdPath()
 end
 
 local function insertFileName()
+	if copyCodediffPath(":t") then
+		return
+	end
 	local filepath = nil
 	if getBufFileType() == "oil" then
 		local file = oil.get_current_dir()

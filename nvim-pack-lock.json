@@ -16,6 +16,10 @@
       "rev": "3190dab7a40f745ecf5e3d91f8d2849dad07326f",
       "src": "git@github.com:PhilippOesch/ado.nvim.git"
     },
+    "babo.nvim": {
+      "rev": "4ae58f62ff315834f67affbb490bcb602edf0654",
+      "src": "git@ssh.dev.azure.com:v3/babtec/Gamble/babo.nvim"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
