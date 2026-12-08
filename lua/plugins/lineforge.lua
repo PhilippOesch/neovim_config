@@ -35,6 +35,13 @@ return {
 		}
 
 		lineforge.setup({
+			context = {
+				-- codediff buffers have internal names; show the real file path instead.
+				get_filename = function(_)
+					local path = require("utils.codediff_path").get() or vim.api.nvim_buf_get_name(0)
+					return vim.fn.fnamemodify(path, ":.")
+				end,
+			},
 			---@param builder lineforge.Builder
 			statusline = function(builder)
 				builder
