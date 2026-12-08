@@ -77,6 +77,10 @@ local opts = {
 					["<C-k>"] = { "history_back", mode = { "i", "n" } },
 				},
 			},
+			list = {
+				["<c-h>"] = "toggle_hidden",
+				["<c-i>"] = "toggle_ignored",
+			},
 		},
 	},
 	terminal = { enable = false },
