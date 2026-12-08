@@ -31,15 +31,15 @@ end
 
 T["claude_agents keeps only claude entries"] = function()
 	local json = list_json({ agent("claude", "/a", "w1:p1"), agent("pi", "/a", "w1:p2"), agent("claude", "/b", "w1:p3") })
-	local agents = hp.claude_agents(json)
+	local agents = hp.agents(json)
 	eq(#agents, 2)
 	eq(agents[1].pane_id, "w1:p1")
 	eq(agents[2].pane_id, "w1:p3")
 end
 
 T["claude_agents returns empty list when no claude agent runs"] = function()
-	eq(hp.claude_agents(list_json({ agent("opencode", "/a", "w1:p1") })), {})
-	eq(hp.claude_agents(list_json({})), {})
+	eq(hp.agents(list_json({ agent("opencode", "/a", "w1:p1") })), {})
+	eq(hp.agents(list_json({})), {})
 end
 
 T["pick returns the single same-cwd agent directly"] = function()

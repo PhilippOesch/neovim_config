@@ -7,10 +7,10 @@ function M.buffer_text(buf)
 	return text:match("%S") and text or nil
 end
 
-function M.claude_agents(json)
+function M.agents(json)
 	local agents = {}
 	for _, a in ipairs(vim.json.decode(json).result.agents) do
-		if a.agent == "claude" then
+		if a.agent == "claude" or a.agent == "pi" then
 			table.insert(agents, a)
 		end
 	end
@@ -19,7 +19,9 @@ end
 
 --- Returns the target when exactly one agent has the same cwd, otherwise nil plus the picker choices.
 function M.pick(agents, cwd)
-	local same = vim.tbl_filter(function(a) return a.cwd == cwd end, agents)
+	local same = vim.tbl_filter(function(a)
+		return a.cwd == cwd
+	end, agents)
 	if #same == 1 then
 		return same[1], nil
 	end
@@ -70,7 +72,7 @@ function M.send()
 		if result.code ~= 0 then
 			return notify_error("herdr agent list failed: " .. herdr_message(result))
 		end
-		local ok, agents = pcall(M.claude_agents, result.stdout)
+		local ok, agents = pcall(M.agents, result.stdout)
 		if not ok then
 			return notify_error("cannot parse herdr agent list output")
 		end
